@@ -1,36 +1,30 @@
 class Solution {
 public:
-    int shipWithinDays(vector<int>& weights, int D) {
-        int min_cap=0;
-        int max_cap=0;
-        for(int weight:weights)
-        {
-            min_cap=max(min_cap,weight);
-            max_cap+=weight;
+    int shipWithinDays(const std::vector<int>& weights, int D) {
+        int minCap = 0;
+        int maxCap = 0;
+        for (int w : weights) {
+            minCap = std::max(minCap, w); // at least the heaviest package
+            maxCap += w;                  // sum of all packages
         }
 
-        while(min_cap<max_cap)
-        {
-            int mid=min_cap+(max_cap-min_cap)/2;
-            int days=1,sum=0;
-            for(int weight:weights)
-            {
-                if(sum+weight>mid)
-                {
-                    days++;
-                    sum=0;
+        while (minCap < maxCap) {
+            int mid = minCap + (maxCap - minCap) / 2; // candidate capacity
+            int daysNeeded = 1;
+            int currentLoad = 0;
+            for (int w : weights) {
+                if (currentLoad + w > mid) {
+                    ++daysNeeded;
+                    currentLoad = 0;
                 }
-                sum+=weight;
+                currentLoad += w;
             }
-            if(days>D)
-            {
-                min_cap=mid+1;
+            if (daysNeeded > D) {
+                minCap = mid + 1; // need more capacity
+            } else {
+                maxCap = mid; // can try smaller capacity
             }
-            else {
-                max_cap=mid;
-            }
-
         }
-        return min_cap;
+        return minCap;
     }
 };
