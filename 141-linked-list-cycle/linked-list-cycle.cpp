@@ -9,21 +9,19 @@
 class Solution {
 public:
     bool hasCycle(ListNode *head) {
-       
-        ListNode *slow=head;
-         ListNode *fast=head;
-         while(fast!=NULL && fast->next!=NULL)
-         {
-
-            slow=slow->next;
-            fast=fast->next->next;
-            if(slow==fast)
-            {
-                return true;
+        // Early exit for empty list
+        if (head == nullptr) {
+            return false;
+        }
+        ListNode *slow = head;
+        ListNode *fast = head;
+        while (fast != nullptr && fast->next != nullptr) {
+            slow = slow->next;
+            fast = fast->next->next;
+            if (slow == fast) {
+                return true; // Cycle detected
             }
-        
-         }
-             return false;
-
+        }
+        return false; // No cycle
     }
 };
