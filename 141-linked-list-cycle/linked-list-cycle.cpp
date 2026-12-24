@@ -3,27 +3,24 @@
  * struct ListNode {
  *     int val;
  *     ListNode *next;
- *     ListNode(int x) : val(x), next(NULL) {}
+ *     ListNode(int x) : val(x), next(nullptr) {}
  * };
  */
 class Solution {
 public:
     bool hasCycle(ListNode *head) {
-       
-        ListNode *slow=head;
-         ListNode *fast=head;
-         while(fast!=NULL && fast->next!=NULL)
-         {
+        // An empty list or a single node without a self‑loop cannot have a cycle.
+        if (!head || !head->next) return false;
 
-            slow=slow->next;
-            fast=fast->next->next;
-            if(slow==fast)
-            {
-                return true;
+        ListNode *slow = head;
+        ListNode *fast = head;
+        while (fast && fast->next) {
+            slow = slow->next;           // move one step
+            fast = fast->next->next;     // move two steps
+            if (slow == fast) {
+                return true;            // pointers met -> cycle exists
             }
-        
-         }
-             return false;
-
+        }
+        return false; // fast reached the end -> no cycle
     }
 };
