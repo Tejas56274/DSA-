@@ -1,36 +1,31 @@
 class Solution {
 public:
-    int shipWithinDays(vector<int>& weights, int D) {
-        int min_cap=0;
-        int max_cap=0;
-        for(int weight:weights)
-        {
-            min_cap=max(min_cap,weight);
-            max_cap+=weight;
+    // Determine the minimal ship capacity to ship all packages within D days.
+    int shipWithinDays(const vector<int>& weights, int D) {
+        int minCap = 0;
+        int maxCap = 0;
+        for (int w : weights) {
+            minCap = max(minCap, w); // at least the heaviest package
+            maxCap += w;             // sum of all weights as upper bound
         }
 
-        while(min_cap<max_cap)
-        {
-            int mid=min_cap+(max_cap-min_cap)/2;
-            int days=1,sum=0;
-            for(int weight:weights)
-            {
-                if(sum+weight>mid)
-                {
-                    days++;
-                    sum=0;
+        while (minCap < maxCap) {
+            int mid = minCap + (maxCap - minCap) / 2;
+            int daysNeeded = 1;
+            int curLoad = 0;
+            for (int w : weights) {
+                if (curLoad + w > mid) {
+                    ++daysNeeded;
+                    curLoad = 0;
                 }
-                sum+=weight;
+                curLoad += w;
             }
-            if(days>D)
-            {
-                min_cap=mid+1;
+            if (daysNeeded > D) {
+                minCap = mid + 1; // need larger capacity
+            } else {
+                maxCap = mid;     // capacity may be sufficient, try smaller
             }
-            else {
-                max_cap=mid;
-            }
-
         }
-        return min_cap;
+        return minCap;
     }
 };
